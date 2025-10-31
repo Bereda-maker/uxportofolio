@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX Portfolio | Your Name</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Root & CSS Variables (New Vibrant Palette) --- */
+        :root {
+            --primary: #5A189A; /* Deep Purple */
+            --primary-light: #9D4EDD; /* Medium Purple */
+            --secondary: #FFC300; /* Vibrant Gold/Yellow */
+            --accent: #FF5733; /* Bold Orange-Red */
+            --dark: #0F0D24; /* Near Black/Deep Navy */
+            --light: #F7F5FA; /* Off-White/Light Lavender */
+            --gray: #6B7280; 
+            --light-gray: #E5E7EB;
+            --border-radius-large: 16px;
+            --border-radius-small: 8px;
+            --shadow-lift: 0 10px 30px rgba(0, 0, 0, 0.15); /* More dramatic shadow */
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smoother transition curve */
+        }
+
+        /* --- Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.65;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* --- Typography & Headings --- */
+        h1, h2, h3, h4 {
+            font-weight: 800; /* Bolder headings */
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            position: relative;
+            display: inline-block;
+            color: var(--primary);
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px; /* Moved down */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px; /* Wider line */
+            height: 6px; /* Thicker line */
+            background: var(--secondary); /* Accent color for line */
+            border-radius: 3px;
+        }
+
+        h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px; /* More padding */
+            background: var(--primary);
+            color: white;
+            border-radius: 50px; /* Pill shape */
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(90, 24, 154, 0.3); /* Primary color shadow */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-4px); /* More noticeable lift */
+            box-shadow: var(--shadow-lift);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--dark);
+            border: 2px solid var(--secondary);
+            box-shadow: 0 8px 20px rgba(255, 195, 0, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 8px 20px rgba(255, 87, 51, 0.4);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed; /* Fixed is usually better for nav, changing back from sticky */
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            font-weight: 600;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary); /* Corrected color */
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+            padding: 10px;
+        }
+
+        /* --- Hero Section --- */
+        @keyframes subtle-move {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0); }
+        }
+
+        .hero {
+            padding: 180px 0 120px;
+            background: linear-gradient(135deg, var(--light) 0%, #fefcfb 100%);
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+        }
+        
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 50%;
+        }
+        
+        .hero-image {
+            flex: 1;
+            width: 50%;
+            border-radius: var(--border-radius-large);
+            overflow: hidden;
+            box-shadow: var(--shadow-lift);
+            border: 4px solid white;
+            animation: subtle-move 4s ease-in-out infinite;
+            
+        }
+        
+        /* --- About Section --- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-image {
+            order: -1;
+            
+        }
+
+        .about-image div {
+            box-shadow: var(--shadow-lift);
+            border: 5px solid var(--primary);
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%) !important;
+            border-radius: var(--border-radius-large);
+          
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .skill-item {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius-small);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border: 1px solid var(--light-gray);
+            border-left: 5px solid var(--secondary);
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            border-left-color: var(--accent);
+        }
+
+        .skill-item i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* --- Projects Section --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 80px;
+        }
+
+        .project-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0; /* Gap inside the card grid is not needed */
+            background: white;
+            border-radius: var(--border-radius-large);
+            overflow: hidden;
+            box-shadow: var(--shadow-lift);
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+            align-items: center; /* Ensures content and image align vertically */
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+.about-image-wrapper {
+  position: relative;
+  display: inline-block;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 6px;
+  background: linear-gradient(135deg, #ef4444, #f59e0b);
+  background-size: 200% 200%;
+  animation: borderFlow 6s ease infinite;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+}
+
+.about-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  border: 3px solid #fff;
+}
+
+/* Animate gradient movement */
+@keyframes borderFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Subtle glow on hover */
+.about-image-wrapper:hover {
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.35),
+              0 0 45px rgba(239, 68, 68, 0.25);
+  transform: scale(1.02);
+  transition: all 0.4s ease;
+}
+
+
+      
+
+        .project-content {
+            padding: 50px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .tag {
+            background: var(--light);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid var(--primary-light);
+        }
+
+        .project-stats {
+            display: flex;
+            gap: 30px;
+            margin: 25px 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* --- UX Process Section FIXES --- */
+        .ux-process {
+            background: linear-gradient(135deg, var(--light) 0%, #E5E7EB 100%);
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        
+        .process-steps:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: var(--light-gray);
+            z-index: 1;
+            transform: translateX(-50%);
+        }
+
+        .process-step {
+            position: relative;
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius-large);
+            text-align: left;
+            margin: 30px 0;
+            max-width: 45%; /* Use percentage to keep content manageable */
+            z-index: 2;
+            border: 2px solid var(--primary-light);
+        }
+        
+        .process-step:nth-child(even) {
+            align-self: flex-end; /* Align right */
+            text-align: right;
+        }
+        
+        .process-step:nth-child(odd) {
+            align-self: flex-start; /* Align left */
+            text-align: left;
+        }
+
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--primary-light);
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 700;
+        }
+        
+        .process-step:nth-child(odd) .step-number {
+            right: -80px; /* Position to the right of the card, next to the line */
+        }
+        
+        .process-step:nth-child(even) .step-number {
+            left: -80px; /* Position to the left of the card, next to the line */
+        }
+
+
+        /* --- Contact Section --- */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contact-form {
+            padding: 40px;
+            background: white;
+            border-radius: var(--border-radius-large);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--light-gray);
+        }
+
+        .contact-item i {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-light);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(90, 24, 154, 0.2);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--gray);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius-small);
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(90, 24, 154, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .footer-links h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Styles FIXES --- */
+        @media (max-width: 992px) {
+            /* General */
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            
+            .hero .container {
+                flex-direction: column;
+            }
+            
+            .hero-content, .hero-image {
+                max-width: 100%;
+                width: 100%;
+            }
+            
+            .hero-image {
+                margin-top: 40px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .about-image {
+                order: 0;
+            }
+
+            .project-card {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-image {
+                min-height: 250px;
+                border-bottom: 1px solid var(--light-gray);
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            /* UX Process (Timeline) Fix for Smaller Screens */
+            .process-steps:before {
+                left: 30px; /* Move vertical line to the left */
+                transform: none;
+            }
+            
+            .process-step {
+                max-width: 100%;
+                padding-left: 80px;
+                align-self: flex-start; /* All steps align left */
+                text-align: left;
+            }
+            
+            .process-step:nth-child(even),
+            .process-step:nth-child(odd) {
+                margin: 30px 0;
+            }
+
+            .process-step:nth-child(odd) .step-number,
+            .process-step:nth-child(even) .step-number {
+                left: -10px; /* Position number relative to the left of the card */
+                right: auto;
+                transform: translate(50%, -50%);
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+        
+
+        @media (max-width: 768px) {
+            /* Navbar Fixes */
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px; /* Adjusted to sit below the fixed header */
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                border-top: 1px solid var(--light-gray);
+            }
+            
+            /* Class added/removed by JS to toggle mobile visibility */
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                text-align: center;
+                margin: 10px 0;
+            }
+            
+            .nav-links a:after {
+                content: none; /* Hide hover underline on mobile */
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+            }
+            
+            .skills-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-stats {
+                flex-direction: row; 
+                flex-wrap: wrap;
+                justify-content: space-around;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo">Bereda Wako/UX Portfolio</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Designing for Users, <span style="color: var(--primary-light);">Driving Results</span>.</h1>
+                <p>I'm a UX designer focused on creating intuitive digital experiences that solve real user problems and drive business results.</p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn">View My Case Studies &nbsp; <i class="fas fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div style="height: 400px; background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%); display: flex; align-items: center; justify-content: center; color: var(--dark); font-size: 1.5rem; font-weight: 700;">
+                    <img src="ux.jpg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+
+                        <div class="about-image-wrapper">
+  <img src="by.jpg" alt="About Me Photo">
+</div>
+
+                </div>
+                <div class="about-text">
+                    <h2>Meet the Designer</h2>
+                    <p>I'm a passionate UX designer with a relentless focus on creating user-centered digital products. My approach is a blend of in-depth research, empathy-driven discovery, and iterative design to build experiences that are both beautiful and measurably effective.</p>
+                    <p>I believe in designing with purpose, always asking "why" behind every design decision to ensure they serve both user needs and critical business goals.</p>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <i class="fas fa-user-friends"></i>
+                            <h3>User Research</h3>
+                            <p>Interviews, surveys, and usability tests to ground designs in real user needs.</p>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fas fa-sitemap"></i>
+                            <h3>Information Architecture</h3>
+                            <p>Structuring content and flows for intuitive navigation and findability.</p>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fas fa-pencil-ruler"></i>
+                            <h3>Interaction Design</h3>
+                            <p>Crafting meaningful micro-interactions and high-fidelity prototypes.</p>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Data-Driven Design</h3>
+                            <p>Using analytics, A/B testing, and metrics to validate and iterate on design decisions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Case Studies</h2>
+                <p>A showcase of my recent work focusing on process, challenges, and measurable outcomes 🎯</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="about-image-wrapper">
+  <img src="bar.jpg" alt="About Me Photo">
+</div>
+                    <div class="project-content">
+                        <h3>Bank Mobile App Redesign</h3>
+                        <p>A complete overhaul of a legacy banking application focused on improving usability and trust.</p>
+                        <div class="project-tags">
+                            <span class="tag">UX Research</span>
+                            <span class="tag">UI Design</span>
+                            <span class="tag">Usability Testing</span>
+                            <span class="tag">Prototyping</span>
+                        </div>
+                        <div class="project-stats">
+                            <div class="stat">
+                                <div class="stat-value">60%</div>
+                                <div class="stat-label">Giving Financial insights and appriciate saving.</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">40%</div>
+                                <div class="stat-label">Faster Task Completion and reduce complexity.</div>
+                            </div>
+                          
+                        </div>
+                        <h4>Key Insight: Progressive Disclosure</h4>
+                        <p>"I implemented a 3-step onboarding flow with progressive disclosure to reduce cognitive load for new users. This approach decreased drop-off rates by 35% during account setup, directly impacting user activation."</p>
+                        <a href="https://bereda-maker.github.io/CBEredisgn/" class="btn">View Case Study</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3>E-commerce Checkout Flow</h3>
+                        <p>Redesigning a high-traffic e-commerce checkout experience to dramatically reduce cart abandonment and boost conversion rates.</p>
+                        <div class="project-tags">
+                            <span class="tag">User Journey Mapping</span>
+                            <span class="tag">A/B Testing</span>
+                            <span class="tag">Wireframing</span>
+                            <span class="tag">Information Architecture</span>
+                        </div>
+                        <div class="project-stats">
+                            <div class="stat">
+                                <div class="stat-value">18%</div>
+                                <div class="stat-label">Increase in Conversions</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">32%</div>
+                                <div class="stat-label">Reduced Cart Abandonment</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">12%</div>
+                                <div class="stat-label">Higher Average Order Value</div>
+                            </div>
+                        </div>
+                        <h4>Key Insight: Frictionless Checkout</h4>
+                        <p>"By introducing a prominent guest checkout option and consolidating form fields from 12 to 5, I successfully reduced perceived effort. Address auto-completion was the most valued feature in post-launch testing."</p>
+                        <a href="home.html" class="btn">View Case Study</a>
+                    </div>
+                    <div class="about-image-wrapper">
+  <img src="co.jpg" alt="About Me Photo">
+</div>
+                
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="ux-process">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Iterative UX Process</h2>
+                <p>A systematic and flexible approach to solving design problems with the user at the center.</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Empathize & Discover</h3>
+                    <p>Understanding user needs, pain points, business goals, and technical constraints through interviews, field studies, and competitive analysis.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Define & Strategize</h3>
+                    <p>Synthesizing research into clear personas, user journey maps, and defined problem statements to align the team on project goals.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Ideate & Prototype</h3>
+                    <p>Generating a breadth of solutions through sketching, low-fidelity wireframing, and creating interactive high-fidelity prototypes for validation.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Test & Measure</h3>
+                    <p>Conducting iterative usability tests (remote/in-person) to validate design decisions, measure success against KPIs, and identify final refinements before launch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Let's Connect</h2>
+                <p>Have a challenging project in mind or want to discuss design philosophy? Reach out!</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p style="color: var(--dark); font-weight: 600;">beriwako@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p style="color: var(--dark); font-weight: 600;">+251970737441</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Location</h3>
+                            <p style="color: var(--dark); font-weight: 600;">Hawassa, Ethiopia</p>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 30px; font-weight: 700; font-size: 1.2rem;">Connect Online</h3>
+                    <div class="social-links">
+                       <a href="https://github.com/bereda-maker/" target="_blank">
+  <i class="fab fa-github"></i>
+</a>
+<a href="beriwako56@gmail.com">
+  <i class="fas fa-envelope"></i>
+</a>
+<a href="@beriwako" target="_blank">
+  <i class="fab fa-telegram-plane"></i>
+</a>
+
+                    </div>
+                </div>
+                <div class="contact-form">
+    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Required hidden fields for Web3Forms -->
+        <input type="hidden" name="access_key" value="95c115a1-066c-4814-aaee-07e8a2587e1f">
+        <input type="hidden" name="subject" value="UX Portfolio Contact Form">
+        <input type="hidden" name="redirect" value="">
+
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="Your Email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="subject_msg">Subject</label>
+            <input type="text" id="subject_msg" name="subject_msg" class="form-control" placeholder="Project Inquiry, Coffee Chat, etc.">
+        </div>
+
+        <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" class="form-control" placeholder="Tell me about your project or idea..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn">Send Message</button>
+    </form>
+</div>
+
+
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">UX Portfolio</div>
+                    <p style="color: #94a3b8;">Creating meaningful digital experiences through user-centered design principles and research-driven solutions.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#process">UX Process</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Specialties</h3>
+                    <ul>
+                        <li><a href="#">UX Research</a></li>
+                        <li><a href="#">UI Design</a></li>
+                        <li><a href="#">Usability Testing</a></li>
+                        <li><a href="#">Product Strategy</a></li>
+                        <li><a href="#">Design Systems</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 UX Portfolio. Designed with passion.</p>
+            </div>
+        </div>
+    </footer>
+<script>
+        // --- Enhanced JavaScript for Functionality ---
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        const header = document.querySelector('header');
+
+        // Toggle mobile menu and change icon (FIXED)
+        mobileMenuBtn.addEventListener('click', () => {
+            const icon = mobileMenuBtn.querySelector('i');
+            const isMenuOpen = navLinks.classList.toggle('active');
+            
+            if (isMenuOpen) {
+                icon.className = 'fas fa-times';
+            } else {
+                icon.className = 'fas fa-bars';
+            }
+        });
+        
+        // Close mobile menu when clicking on a link (FIXED)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.querySelector('i').className = 'fas fa-bars';
+                }
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.style.padding = '10px 0';
+                header.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.padding = '15px 0';
+                header.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+       
+    // Handle form submission with fetch API
+    const contactForm = document.getElementById('contactForm');
+
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault(); // Prevent default form submission
+
+        const formData = new FormData(contactForm);
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                alert("✅ Message sent successfully! I will get back to you shortly.");
+                contactForm.reset();
+            } else {
+                alert("❌ Failed to send message. Please try again.");
+            }
+        } catch (error) {
+            alert("❌ Something went wrong. Please try again.");
+            console.error(error);
+        }
+    });
+    </script>
+</body>
+</html>

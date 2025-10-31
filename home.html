@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Rug Builder - Portfolio Case Study</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="logo">
+               <a href="home.html">UX/UI Case Study 2025</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#problem">Problem</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#design">Design</a></li>
+                <li><a href="#results">Results</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="hero-section" class="hero-section bg-hero-texture clip-path-bottom">
+    
+    
+    
+    <div class="container">
+        
+        <div class="hero-content flow">
+            
+            <h1>E-commerce Platform</h1>
+            <p class="hero-summary">
+                A comprehensive case study detailing the design thinking process, user research, and final mockups 
+                for an application aimed at simplifying eco-friendly habits for busy city dwellers.
+            </p>
+            <div class="hero-actions">
+                <a href="#problem-section" class="btn">Explore the Challenge <i class="fas fa-arrow-down"></i></a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img src="b.jpg" alt="Smiling designer working on a laptop in a modern office.">
+        </div>
+    </div>
+
+</header>
+
+    <section id="problem" class="problem-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>The Problem</h2>
+                <p>Artisan Weave's custom rug builder was causing **decision paralysis** with too many choices upfront, severely impacting sales.</p>
+            </div>
+            <div class="problem-content">
+                <div class="problem-text">
+                    <h3>Overwhelming Cognitive Load</h3>
+                    <p>Customers were immediately presented with a dizzying array of choices: 9 shape options, 50+ material/color combinations, 5 border styles, and custom sizing. This created an overwhelming cognitive burden that consistently led to abandoned carts and frustration.</p>
+                    <p>The original interface displayed all options simultaneously, forcing users to make abstract decisions without adequate visualization of the final product.</p>
+                    
+                    <div class="problem-stats">
+                        <div class="stat">
+                            <span class="stat-number">75%</span>
+                            <span class="stat-label">Cart Abandonment Rate</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">45%</span>
+                            <span class="stat-label">Support Inquiries (Builder Related)</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">2.1min</span>
+                            <span class="stat-label">Avg. Time to Exit Page</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="problem-visual">
+                    <h3>The Previous User Experience</h3>
+                    <p>A screenshot mock-up of the initial, complex user interface.</p>
+                    <div class="about-image-wrapper">
+  <img src="como.jpg" alt="About Me Photo">
+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="research" class="research-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Research & Discovery</h2>
+                <p>Understanding user behavior and pain points through a mixed-methods approach.</p>
+            </div>
+            <div class="research-grid">
+                <div class="research-card">
+                    <div class="research-icon"><i class="fas fa-users"></i></div>
+                    <h3>User Interviews</h3>
+                    <p>Conducted qualitative interviews with 15 customers who abandoned carts to map out their emotional state and decision-making friction points.</p>
+                </div>
+                <div class="research-card">
+                    <div class="research-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Analytics Review</h3>
+                    <p>Analyzed user flow data, heatmaps, and drop-off rates to quantitatively identify the exact moments users left the customization process.</p>
+                </div>
+                <div class="research-card">
+                    <div class="research-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3>Competitive Analysis</h3>
+                    <p>Studied 7 industry-leading custom builders (from shoes to furniture) to benchmark best practices for visual configurators.</p>
+                </div>
+            </div>
+            <div class="insights-box">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">Key Research Insights</h3>
+                <ul style="columns: 2; list-style-position: inside; color: var(--dark);">
+                    <li style="margin-bottom: 10px;">Users prefer making one decision at a time (Sequential Flow).</li>
+                    <li style="margin-bottom: 10px;">Visual validation builds confidence in choices (Real-Time Preview).</li>
+                    <li style="margin-bottom: 10px;">Guidance and clear defaults reduce cognitive load.</li>
+                    <li style="margin-bottom: 10px;">Progress transparency (Step Indicator) reduces anxiety.</li>
+                    <li style="margin-bottom: 10px;">Live price updates are essential for complex, custom items.</li>
+                    <li style="margin-bottom: 10px;">Visual options (images) outweigh text labels in importance.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Design Process: From Chaos to Clarity</h2>
+                <p>A four-step, user-centered process focused on minimizing decisions and maximizing confidence.</p>
+            </div>
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="process-step-content">
+                        <h3>Information Architecture</h3>
+                        <p>Redefined the flow, breaking the single overwhelming form into a guided, four-step journey based on the priority of decisions (Shape &gt; Material &gt; Size &gt; Border).</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="process-step-content">
+                        <h3>Wireframing & Prototyping</h3>
+                        <p>Created low-fidelity wireframes to establish the new sequential flow, followed by high-fidelity prototypes in Figma focused on the visual-first approach.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="process-step-content">
+                        <h3>Usability Testing</h3>
+                        <p>Conducted remote usability tests with 12 target users. Key metrics tested were Time-to-Completion and Perceived Ease-of-Use**.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="process-step-content">
+                        <h3>Iteration & Hand-off</h3>
+                        <p>Implemented feedback, primarily simplifying material selection visuals, and prepared a detailed specification for the development team.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="design" class="design-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Final Design Solution</h2>
+                <p>A guided, step-by-step customization experience with real-time visual feedback at its core.</p>
+            </div>
+            <div class="design-showcase">
+                <div class="design-step">
+                  <div class="about-image-wrapper" style="width: 50%;">
+  <img src="1.jpg" alt="About Me Photo" style="height: 50%;">
+</div>
+                    <div class="design-text">
+                        <h3>Visual-First Foundation Selection</h3>
+                        <p>The first screen is highly focused, asking only the most basic question: What shape? We introduced clean, large image-led choices and a highlighted default option to reduce the initial anxiety of starting.</p>
+                        <ul style="margin-top: 15px;">
+                            <li>Visual shape representations.</li>
+                            <li>Recommended option clearly highlighted.</li>
+                            <li>Simple "Next Step" call-to-action.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="design-step">
+                               <div class="about-image-wrapper" style="width: 50%;">
+  <img src="2.jpg" alt="About Me Photo" style="height: 50%;">
+</div>
+                    <div class="design-text">
+                        <h3>The Immersive Builder Experience</h3>
+                        <p>The core of the redesign features a large, **central 3D preview** with a persistent price calculator. Options are revealed sequentially via a focused toolbar, ensuring users only handle one customization category at a time.</p>
+                        <ul style="margin-top: 15px;">
+                            <li>Real-time 3D model updates on every change.</li>
+                            <li>Sequential, focused option disclosure.</li>
+                            <li>Live, dynamic price calculation to manage budget anxiety.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="design-step">
+                                <div class="about-image-wrapper" style="width: 50%;">
+  <img src="3.jpg" alt="About Me Photo" style="height: 50%;">
+</div>
+                    <div class="design-text">
+                        <h3>Confidence-Building Checkout</h3>
+                        <p>Before adding to the cart, users see a final, high-fidelity summary of their custom rug. This page visually reaffirms all choices, provides a clear pricing breakdown, and ensures maximum confidence before the final commitment.</p>
+                        <ul style="margin-top: 15px;">
+                            <li>Final visual order confirmation.</li>
+                            <li>Clear pricing and breakdown of all elements.</li>
+                            <li>Single, prominent "Add to Cart" button.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="results" class="results-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Results & Impact</h2>
+                <p>The redesign led to dramatic improvements in user engagement, efficiency, and revenue.</p>
+            </div>
+            <div class="results-container">
+                <div class="result-card">
+                    <div class="result-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <span class="result-number">62%</span>
+                    <span class="result-label">Reduction in Cart Abandonment</span>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon"><i class="fas fa-chart-bar"></i></div>
+                    <span class="result-number">220%</span>
+                    <span class="result-label">Increase in Custom Rug Conversions</span>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <span class="result-number">15%</span>
+                    <span class="result-label">Increase in Average Order Value (AOV)</span>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon"><i class="fas fa-headset"></i></div>
+                    <span class="result-number">80%</span>
+                    <span class="result-label">Reduction in Builder-Related Support Inquiries</span>
+                </div>
+            </div>
+            <div class="testimonial">
+                <p>"The new rug builder truly transformed customization experience. It feels less like filling out a complicated form and much more like designing a product. Customers are more confident in their choices."</p>
+                <div class="testimonial-author">- Bereda Wako,UX/UI designer</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Custom Rug Builder Case Study</h3>
+                    <p>Transforming complexity into simplicity through user-centered design.</p>
+                </div>
+                <div class="footer-links">
+                   <a href="https://github.com/bereda-maker/" target="_blank">
+  <i class="fab fa-github"></i>
+</a>
+<a href="beriwako56@gmail.com">
+  <i class="fas fa-envelope"></i>
+</a>
+<a href="@beriwako" target="_blank">
+  <i class="fab fa-telegram-plane"></i>
+</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Portfolio Case Study. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+   
+    <script src="script.js"></script>
+</body>
+</html>
